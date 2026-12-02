@@ -10,9 +10,10 @@ COPY --from=fetch /tmp/bin/pink2d /usr/local/bin/pink2d
 COPY licenses/upstream-COPYING /usr/share/doc/pinkcoin/upstream-COPYING
 ENV HOME=/home/pinkcoin
 WORKDIR /home/pinkcoin
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/pinkcoin/.pink2"]
 EXPOSE 9134
 HEALTHCHECK --interval=5m --timeout=10s --start-period=2m --retries=3 CMD pink2d -datadir=/home/pinkcoin/.pink2 getblockcount >/dev/null || exit 1
-ENTRYPOINT ["pink2d"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/pinkcoin/.pink2", "-conf=/home/pinkcoin/.pink2/pinkcoin.conf", "-printtoconsole"]

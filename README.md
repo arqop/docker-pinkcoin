@@ -6,7 +6,7 @@ Runtime image for the official pinkcoin daemon using upstream prebuilt binaries.
 
 - Source: https://github.com/Pink2Dev/Pink2
 - Release: 2.4.0.0
-- Image: `ghcr.io/arqop/pinkcoin:v2.4.0.0` (`linux/amd64`)
+- Image: `ghcr.io/arqop/pinkcoin:v2.4.0.0-arqop1` (`linux/amd64`)
 - Runtime: UID/GID 10001, home `/home/pinkcoin`, data `/home/pinkcoin/.pink2`
 - P2P `9134`; The release does not include a CLI binary; process liveness is checked locally. RPC `9135` is not published.
 
@@ -19,3 +19,7 @@ The config explicitly binds P2P to IPv4 `0.0.0.0`. A published port alone does n
 ## Publish
 
 The Dockerfile pins and SHA-256 verifies each upstream binary archive (both Unitus binaries are verified separately). Push a version tag such as `v2.4.0.0` to build and publish the version plus `latest` to GHCR. The daemon runs directly as the entrypoint; it uses the matching home and data paths without a wrapper script.
+
+## RPC credentials and access
+
+The daemon reads unique `PINKCOIN_RPC_USER` and `PINKCOIN_RPC_PASSWORD` values from the parent `/mnt/disk6/arqop/.env` through read-only Compose secrets. Its entrypoint applies them to `/home/pinkcoin/.pink2/pinkcoin.conf` at startup and keeps that file at mode 0600. RPC is restricted to loopback and the dedicated `10.240.20.0/24` backend network; RPC is not published on the host. P2P remains published on the coin's existing port. To rotate credentials, update those two values in the root `.env` and recreate `pinkcoin` with `docker compose up -d pinkcoin` from `/mnt/disk6/arqop`; a plain container restart does not refresh Compose secrets.
