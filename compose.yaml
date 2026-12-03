@@ -21,7 +21,6 @@ services:
       - "9134:9134"
     volumes:
       - ./pinkcoin-data:/home/pinkcoin/.pink2
-      - ./pinkcoin.conf:/home/pinkcoin/.pink2/pinkcoin.conf:rw
     networks:
       pinkcoin_rpc_backend:
         ipv4_address: 10.240.20.2
