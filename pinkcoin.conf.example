@@ -3,7 +3,9 @@ listen=1
 bind=0.0.0.0
 port=9134
 rpcbind=127.0.0.1
+rpcbind=10.240.20.2
 rpcallowip=127.0.0.1
+rpcallowip=10.240.20.*
 rpcport=9135
 
 rpcuser=arqop

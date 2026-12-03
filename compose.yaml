@@ -24,10 +24,17 @@ services:
     networks:
       pinkcoin_rpc_backend:
         ipv4_address: 10.240.20.2
+    healthcheck:
+      test: ["CMD", "pink2d", "-datadir=/home/pinkcoin/.pink2", "-conf=/home/pinkcoin/.pink2/pinkcoin.conf", "-rpcconnect=10.240.20.2", "getblockcount"]
+      interval: 30s
+      timeout: 60s
+      retries: 10
+      start_period: 30m
 
 networks:
   pinkcoin_rpc_backend:
     driver: bridge
+    enable_ipv6: true
     ipam:
       config:
         - subnet: "10.240.20.0/24"
